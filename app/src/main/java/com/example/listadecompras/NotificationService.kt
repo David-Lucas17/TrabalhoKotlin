@@ -17,7 +17,7 @@ import kotlinx.coroutines.withContext
 
 class NotificationService : Service() {
 
-    private val CHANNEL_ID = "shopping_list_channel"
+    private val CHANNEL_ID = "shopping_list_channel_pt"
     private val NOTIFICATION_ID = 1001
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -38,8 +38,8 @@ class NotificationService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Shopping List Updates",
-                NotificationManager.IMPORTANCE_DEFAULT
+                "Atualizações da Lista de Compras",
+                NotificationManager.IMPORTANCE_HIGH
             )
             notificationManager.createNotificationChannel(channel)
         }
@@ -53,8 +53,8 @@ class NotificationService : Service() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Shopping List Updated")
-            .setContentText("You have $itemCount items in your shopping list.")
+            .setContentTitle("Lista de Compras Atualizada")
+            .setContentText("Você tem $itemCount item(ns) na sua lista.")
             .setSmallIcon(android.R.drawable.ic_menu_edit)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)

@@ -8,7 +8,6 @@ import android.content.Context
 @Database(entities = [Item::class], version = 1)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun itemDao(): ItemDao
-
     companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null
